@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,7 +44,7 @@
     <style>
         body { font-family: 'Inter', sans-serif; overflow-x: hidden; transition: color 0.5s ease; }
 
-        /* SCROLLBAR CUSTOMIZADA (Esconde a barra no mobile para estética) */
+        /* SCROLLBAR CUSTOMIZADA */
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -53,12 +53,11 @@
         .scenario-sunset { background: linear-gradient(to bottom, #0f0a0e 0%, #311b92 40%, #d84315 100%); }
         .scenario-day { background: linear-gradient(to bottom, #29b6f6 0%, #fff9c4 60%, #ffcc80 100%); }
 
-        /* SOL / LUA - Ajustado posição Mobile */
+        /* SOL / LUA */
         .celestial-body { position: absolute; border-radius: 50%; transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
         .dark .celestial-body { top: 10%; right: -5%; width: 80px; height: 80px; background: #ff6d00; box-shadow: 0 0 40px #ff6d00; opacity: 0.9; }
         html:not(.dark) .celestial-body { top: 5%; right: -5%; width: 100px; height: 100px; background: #ffd600; box-shadow: 0 0 60px rgba(255, 214, 0, 0.8); }
 
-        /* Media Query para telas maiores (ajusta Sol/Lua) */
         @media (min-width: 768px) {
             .dark .celestial-body { top: 15%; right: 10%; width: 120px; height: 120px; box-shadow: 0 0 60px #ff6d00; }
             html:not(.dark) .celestial-body { top: 10%; right: 10%; width: 150px; height: 150px; box-shadow: 0 0 100px rgba(255, 214, 0, 0.8); }
@@ -72,9 +71,9 @@
         .dark .glass { background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #f3f4f6; }
         html:not(.dark) .glass { background: rgba(255, 255, 255, 0.85); border: 1px solid #d7ccc8; color: #3e2723; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
 
-        /* FOTOS - Responsivas */
+        /* FOTOS */
         .member-img {
-            width: 130px; height: 130px; /* Menor no mobile */
+            width: 130px; height: 130px; 
             object-fit: cover; 
             object-position: top; 
             border-radius: 50%;
@@ -93,7 +92,7 @@
 </head>
 <body class="antialiased">
 
-    <div id="bg-container" class="bg-layer scenario-sunset">
+    <div id="bg-container" class="bg-layer scenario-day">
         <div class="celestial-body animate-float"></div>
         <div class="hidden dark:block">
             <div class="star" style="top:10%; left:20%; width:2px; height:2px; animation-delay:0s"></div>
@@ -117,7 +116,7 @@
             </div>
             <div class="flex items-center gap-3">
                 <button onclick="toggleTheme()" class="w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all bg-black/10 dark:bg-white/10 hover:bg-ouro hover:text-black">
-                    <i id="theme-icon" class="fas fa-moon dark:text-white text-sm md:text-base"></i>
+                    <i id="theme-icon" class="fas fa-sun text-laranja text-sm md:text-base"></i>
                 </button>
             </div>
         </div>
@@ -141,7 +140,7 @@
         <div class="sticky top-20 md:top-24 z-40 flex justify-center mb-12 md:mb-20 w-full">
             <nav class="glass rounded-full px-2 md:px-4 py-2 shadow-2xl border-2 border-ouro/30 max-w-full overflow-x-auto hide-scrollbar whitespace-nowrap">
                 <a href="#grito" class="inline-block px-4 md:px-6 py-2 rounded-full font-bold transition-all hover:bg-ouro hover:text-black font-cangaco uppercase tracking-wider text-sm md:text-base">Grito</a>
-                <a href="#projetos" class="inline-block px-4 md:px-6 py-2 rounded-full font-bold transition-all hover:bg-ouro hover:text-black font-cangaco uppercase tracking-wider text-sm md:text-base">Projetos</a>
+                <a href="#projeto" class="inline-block px-4 md:px-6 py-2 rounded-full font-bold transition-all hover:bg-ouro hover:text-black font-cangaco uppercase tracking-wider text-sm md:text-base">S.O.S. Infra</a>
                 <a href="#bando" class="inline-block px-4 md:px-6 py-2 rounded-full font-bold transition-all hover:bg-ouro hover:text-black font-cangaco uppercase tracking-wider text-sm md:text-base">Bando</a>
             </nav>
         </div>
@@ -159,117 +158,208 @@
             </div>
         </section>
 
-       <section id="projetos" class="mb-16 md:mb-24 scroll-mt-32">
+       <section id="projeto" class="mb-16 md:mb-24 scroll-mt-32">
             <h3 class="text-2xl md:text-3xl font-cangaco text-center mb-8 md:mb-12 uppercase flex items-center justify-center gap-3 text-couro dark:text-white">
-                <i class="fas fa-scroll text-laranja dark:text-ouro"></i> Propostas
+                <i class="fas fa-tools text-laranja dark:text-ouro"></i> S.O.S. Infraestrutura
             </h3>
 
-            <div class="glass p-5 md:p-8 mb-8 border-t-4 border-red-500 hover:-translate-y-2 transition-transform duration-300">
-                <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
-                    <div class="w-12 h-12 md:w-14 md:h-14 shrink-0 bg-red-500/20 text-red-500 rounded-full flex items-center justify-center text-xl md:text-2xl"><i class="fas fa-tools"></i></div>
-                    <h4 class="text-xl md:text-2xl font-bold font-cangaco leading-tight">1. SOS Infraestrutura</h4>
-                </div>
-                <p class="mb-6 text-base md:text-lg opacity-90"><strong>Objetivo:</strong> Padronizar a identificação e execução de reparos, garantindo agilidade e priorização clara.</p>
-                <div class="bg-black/5 dark:bg-white/5 p-4 md:p-6 rounded-lg mb-4">
-                    <h5 class="font-bold mb-4 uppercase text-xs tracking-wider opacity-70">Como funciona:</h5>
-                    <ul class="space-y-4 text-sm md:text-base">
-                        <li class="flex gap-3"><i class="fas fa-bullhorn mt-1 text-red-500 shrink-0"></i><span><strong>Fluxo de Reporte:</strong> O Supervisor/Coordenador preenche as informações do problema via canal oficial (WhatsApp/Formulário Digital/Aplicativo/Site) e encaminha para a Recepção.</span></li>
-                        <li class="flex gap-3"><i class="fas fa-bullhorn mt-1 text-red-500 shrink-0"></i><span><strong>Lançamento:</strong> A Recepção recebe o relato e insere os dados no sistema interno de controle, direcionando a demanda para o setor de SST.</span></li>
-                        <li class="flex gap-3"><i class="fas fa-clock mt-1 text-red-500 shrink-0"></i><span><strong>Triagem:</strong> O setor de SST avalia a validade da solicitação e atribui o Nível de Urgência. <span class="font-bold text-red-500">Alta (24h)</span>, <span class="font-bold text-orange-500">Média (72h)</span>, <span class="font-bold text-green-500">Baixa (120h)</span>.</span></li>
-                        <li class="flex gap-3"><i class="fas fa-clock mt-1 text-red-500 shrink-0"></i><span><strong>Análise Financeira:</strong> O Financeiro avalia a viabilidade orçamentária com base na urgência definida.</span></li>
-                        <li class="flex gap-3"><i class="fas fa-bullhorn mt-1 text-red-500 shrink-0"></i><span><strong>Execução:</strong> Caso acatado, o reparo ou aquisição é realizado prontamente.</span></li>
-                        <li class="flex gap-3"><i class="fas fa-check-circle mt-1 text-red-500 shrink-0"></i><span><strong>Feedback:</strong> O Financeiro registra o status no sistema e anexa a evidência. A Recepção monitora essa atualização e sinaliza ao colaborador solicitante o desfecho do processo.</span></li>
-                    </ul>
-                </div>
+            <div class="glass p-5 md:p-8 mb-8 border-t-4 border-red-500">
+                <p class="mb-4 text-base md:text-lg opacity-90 leading-relaxed">
+                    O projeto não se trata apenas de "consertar coisas quebradas". O conceito central é a <strong>Gestão da Continuidade Operacional e Bem-Estar</strong>.
+                </p>
+                <p class="mb-4 text-base md:text-lg opacity-90 leading-relaxed">
+                    No ambiente corporativo, a falha na infraestrutura (um ar-condicionado quebrado, uma cadeira ergonômica danificada, uma iluminação inadequada) é um "ladrão invisível" de produtividade e motivação. O Cangaço Corporativo atua como uma força-tarefa ágil para eliminar esses gargalos.
+                </p>
+                <p class="mb-4 text-base md:text-lg opacity-90 leading-relaxed">
+                    A "minúcia" do projeto está na transformação do fluxo passivo em ativo. Atualmente, problemas de infraestrutura muitas vezes dependem de corredores informais ou burocracia lenta. O projeto cria um <strong>Ecosystem de Resposta Rápida</strong>, onde cada problema reportado dispara uma cadeia de eventos pré-aprovada, conectando a ponta (colaborador) ao caixa (financeiro) e à execução (manutenção/SST) sem "telefones sem fio". É a aplicação de lógica de programação (IF/ELSE/THEN) ao mundo físico da empresa.
+                </p>
             </div>
 
-            <div class="glass p-5 md:p-8 mb-8 border-t-4 border-ouro hover:-translate-y-2 transition-transform duration-300">
-                <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
-                    <div class="w-12 h-12 md:w-14 md:h-14 shrink-0 bg-yellow-500/20 text-yellow-500 rounded-full flex items-center justify-center text-xl md:text-2xl"><i class="fas fa-handshake"></i></div>
-                    <h4 class="text-xl md:text-2xl font-bold font-cangaco leading-tight">2. Cadastro de Fornecedores</h4>
-                </div>
-                <p class="mb-6 text-base md:text-lg opacity-90"><strong>Objetivo:</strong> Organizar, padronizar e facilitar a gestão de parceiros comerciais.</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                    <div class="bg-black/5 dark:bg-white/5 p-4 md:p-5 rounded-lg border-l-4 border-yellow-500 flex md:block items-center gap-4">
-                        <span class="text-3xl font-bold opacity-30 block md:mb-2">01</span>
-                        <div><h5 class="font-bold mb-1">Identificação</h5><p class="text-sm opacity-80">O processo inicia-se com a identificação de um potencial fornecedor, que pode ocorrer por meio de pesquisas de mercado, indicações, cotações, participação em processos de compra ou demandas internas da empresa.</p></div>
-                    </div>
-                    <div class="bg-black/5 dark:bg-white/5 p-4 md:p-5 rounded-lg border-l-4 border-yellow-500 flex md:block items-center gap-4">
-                        <span class="text-3xl font-bold opacity-30 block md:mb-2">02</span>
-                        <div><h5 class="font-bold mb-1">Coleta</h5><p class="text-sm opacity-80">Após a identificação, são coletadas as principais informações necessárias para o cadastro.</p></div>
-                    </div>
-                    <div class="bg-black/5 dark:bg-white/5 p-4 md:p-5 rounded-lg border-l-4 border-yellow-500 flex md:block items-center gap-4">
-                        <span class="text-3xl font-bold opacity-30 block md:mb-2">03</span>
-                        <div><h5 class="font-bold mb-1">Cadastro</h5><p class="text-sm opacity-80">Com as informações reunidas, o fornecedor é registrado em uma planilha de controle ou em um sistema/site de apoio, garantindo que todos os dados estejam padronizados e devidamente organizados.</p></div>
-                    </div>
-                </div> <p class="mb-4 text-base md:text-lg opacity-90"><strong>Benefícios do Cadastro de Fornecedores:</strong> </p>
-                <div class="bg-black/5 dark:bg-white/5 p-4 md:p-6 rounded-lg">
-                    <ul class="space-y-2 text-sm md:text-base">
-                        <li>• Melhoria nas negociações, com maior poder de comparação entre fornecedores.</li>
-                        <li>• Agilidade nos processos de compra.</li>
-                        <li>• Maior controle de qualidade dos produtos e serviços adquiridos.</li>
-                        <li>• Diversificação da base de fornecedores.</li>
-                        <li>• Redução de custos operacionais.</li>
-                        <li>• Compras mais eficientes e seguras.</li>
-                        <li>• Diminuição de riscos nas contratações.</li>
-                    </ul>
-                </div>
-                </div> 
-<div class="glass p-5 md:p-8 border-t-4 border-green-500 hover:-translate-y-2 transition-transform duration-300">
-                <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
-                    <div class="w-12 h-12 md:w-14 md:h-14 shrink-0 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center text-xl md:text-2xl">
-                        <i class="fas fa-heartbeat"></i>
-                    </div>
-                    <h4 class="text-xl md:text-2xl font-bold font-cangaco leading-tight">3. Pausas Ergonômicas</h4>
-                </div>
-                
-                <p class="mb-6 text-base md:text-lg opacity-90"><strong>Objetivo:</strong> Organizar, sistematizar e engajar as pausas ergonômicas.</p>
-                
-                <div class="flex flex-col md:flex-row gap-6 mb-8">
-                    
-                    <div class="flex-1 bg-black/5 dark:bg-white/5 p-4 md:p-6 rounded-lg">
-                        <ul class="space-y-2 text-sm md:text-base">
-                            <li>Com a utilização de sinal sonoro e/ou visual em horários programados, todos os colaboradores de escritório e home office interrompem suas atividades para a realização de pausas (alongamentos, caminhadas, mobilidade, entre outros) com duração de 5 a 10 minutos.</li>
-                            <li>O objetivo é promover a recuperação física e mental das equipes, quebrando o ciclo de atividades repetitivas, posturas inadequadas e longos períodos sentados.</li>
-                        </ul>
-                    </div>
-
-                    <div class="flex flex-row md:flex-col justify-center gap-4 min-w-[200px]">
-                        <div class="flex-1 flex items-center gap-3 bg-green-500/10 p-3 md:p-4 rounded-lg border border-green-500/30">
-                            <i class="fas fa-sun text-ouro text-xl"></i>
-                            <div>
-                                <strong class="block text-lg md:text-xl">10h</strong>
-                                <span class="text-[10px] md:text-xs font-bold uppercase text-green-500">Manhã</span>
-                            </div>
-                        </div>
-                        <div class="flex-1 flex items-center gap-3 bg-green-500/10 p-3 md:p-4 rounded-lg border border-green-500/30">
-                            <i class="fas fa-cloud-sun text-laranja text-xl"></i>
-                            <div>
-                                <strong class="block text-lg md:text-xl">15h</strong>
-                                <span class="text-[10px] md:text-xs font-bold uppercase text-green-500">Tarde</span>
-                            </div>
-                        </div>
-                    </div>
-                </div> 
-
-                <div>
-                    <p class="mb-4 text-base md:text-lg opacity-90"><strong>Benefícios Esperados:</strong></p>
-                    <div class="bg-black/5 dark:bg-white/5 p-4 md:p-6 rounded-lg">
-                        <ul class="space-y-2 text-sm md:text-base">
-                            <li>• Redução de dores musculares, fadiga e desconfortos físicos.</li>
-                            <li>• Interrupção da sobrecarga cognitiva, melhorando foco e reduzindo estresse.</li>
-                            <li>• Prevenção de LER/DORT e afastamentos.</li>
-                            <li>• Melhoria da postura, circulação e disposição física.</li>
-                            <li>• Fortalecimento do senso de equipe e pertencimento.</li>
-                            <li>• Aumento da concentração e produtividade.</li>
-                            <li>• Cultura de cuidado com a saúde e segurança.</li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="glass p-5 md:p-8 mb-8 border-l-4 border-ouro">
+                <h4 class="text-xl md:text-2xl font-bold font-cangaco mb-6 flex items-center gap-3">
+                    Objetivos Estratégicos
+                </h4>
+                <p class="mb-4 italic opacity-80">O objetivo macro é elevar a qualidade de vida do colaborador através da excelência no ambiente físico.</p>
+                <ul class="space-y-4">
+                    <li class="bg-black/5 dark:bg-white/5 p-4 rounded-lg">
+                        <strong class="text-red-500 block mb-1">Padronização Absoluta:</strong>
+                        Eliminar solicitações via "conversas de corredor". 100% das demandas devem ser rastreáveis.
+                    </li>
+                    <li class="bg-black/5 dark:bg-white/5 p-4 rounded-lg">
+                        <strong class="text-red-500 block mb-1">Agilidade Baseada em Risco (SLA Dinâmico):</strong>
+                        Garantir que problemas que afetam a saúde (SST) ou a operação crítica sejam resolvidos em até 24h, diferenciando-os de demandas estéticas.
+                    </li>
+                    <li class="bg-black/5 dark:bg-white/5 p-4 rounded-lg">
+                        <strong class="text-red-500 block mb-1">Visibilidade Financeira:</strong>
+                        Permitir que a diretoria saiba exatamente quanto se gasta com cada tipo de reparo ("Manutenção Corretiva" vs. "Preventiva") através de dashboards.
+                    </li>
+                    <li class="bg-black/5 dark:bg-white/5 p-4 rounded-lg">
+                        <strong class="text-red-500 block mb-1">Redução de Ruído:</strong>
+                        Diminuir a carga cognitiva da Recepção e dos Coordenadores, que hoje perdem tempo cobrando status de reparos.
+                    </li>
+                    <li class="bg-black/5 dark:bg-white/5 p-4 rounded-lg">
+                        <strong class="text-red-500 block mb-1">Cultura de Cuidado:</strong>
+                        Mostrar ao colaborador que a empresa se importa com o ambiente dele, aumentando o engajamento (Projeto Rende+).
+                    </li>
+                </ul>
             </div>
+
+            <h4 class="text-xl md:text-2xl font-bold font-cangaco mb-6 text-center mt-12 text-couro dark:text-white">Detalhes da Execução e Funções do Bando</h4>
+            <p class="text-center mb-8 opacity-80 text-couro dark:text-gray-200">A execução é dividida em etapas cronológicas. Cada membro da Equipe 3 tem uma função crítica para garantir que a engrenagem gire.</p>
             
-            </div> </section>
+            <div class="relative border-l-4 border-ouro/30 ml-4 md:ml-8 space-y-12 pb-4">
+                
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[14px] top-0 w-6 h-6 rounded-full bg-ouro border-4 border-white dark:border-gray-900"></span>
+                    <div class="glass p-5 md:p-6">
+                        <h5 class="text-lg md:text-xl font-bold text-laranja dark:text-ouro mb-2">Fase A: O Gatilho (Entrada de Dados)</h5>
+                        <p class="mb-4 opacity-90">Onde o problema nasce e é formalizado.</p>
+                        
+                        <div class="space-y-3 mb-4">
+                            <p><strong>A Ferramenta:</strong> Um formulário digital padronizado (acessível via QR Code nos setores ou Link no Desktop).</p>
+                            <p><strong>O Processo:</strong> O Colaborador identifica o problema e preenche: Local, Tipo de Problema, Foto (Obrigatória) e Breve Descrição.</p>
+                        </div>
+
+                        <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg border border-ouro/20 mt-4">
+                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-users text-ouro"></i> Funções do Bando</h6>
+                            <ul class="space-y-3 text-sm md:text-base">
+                                <li>
+                                    <strong>Kelvin Mira / Hércules Santos (Tech Lead):</strong> Responsável pela implementação técnica do formulário e garantia de que ele funciona em Mobile/Desktop. Criação da automação que envia os dados para a planilha mestre.
+                                </li>
+                                <li>
+                                    <strong>Ana Beatriz (Comunicação):</strong> Responsável pelo "Endomarketing". Criar os QR Codes, os comunicados de e-mail e garantir que todos os supervisores saibam onde clicar.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[14px] top-0 w-6 h-6 rounded-full bg-ouro border-4 border-white dark:border-gray-900"></span>
+                    <div class="glass p-5 md:p-6">
+                        <h5 class="text-lg md:text-xl font-bold text-laranja dark:text-ouro mb-2">Fase B: A Triagem e Classificação (O Cérebro)</h5>
+                        <p class="mb-4 opacity-90">Onde os dados viram informação e prioridade.</p>
+                        
+                        <div class="space-y-3 mb-4">
+                            <p><strong>O Processo:</strong> A Recepção recebe o dado bruto. O sistema (ou processo manual nesta fase) notifica o setor de SST/Manutenção para classificar a urgência.</p>
+                            <p><strong>A Lógica de Urgência:</strong></p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>
+                                    <strong class="text-red-600 dark:text-red-400">Alta (24h):</strong> Risco à integridade física ou parada de operação.
+                                </li>
+                                <li>
+                                    <strong class="text-orange-500">Média (72h):</strong> Desconforto operante (ex: ar condicionado fraco, mas funcionando).
+                                </li>
+                                <li>
+                                    <strong class="text-green-600 dark:text-green-400">Baixa (120h):</strong> Estética ou melhoria não urgente.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg border border-ouro/20 mt-4">
+                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-users text-ouro"></i> Funções do Bando</h6>
+                            <ul class="space-y-3 text-sm md:text-base">
+                                <li>
+                                    <strong>Vinicius Oliveira (Processos & SST):</strong> Definir a "Matriz de Risco". Ele cria o documento que diz o que é Alta/Média/Baixa, para que não haja subjetividade. Atua como consultor técnico para a Recepção.
+                                </li>
+                                <li>
+                                    <strong>Grupo Completo (Treinamento):</strong> Treinar os demais setores. Para garantir que toda forma de comunicação fique clara e assertiva tanto em termos de envio quanto no recebimento das solicitações garantindo assim que todos saibam com os acionamentos de SST ou Manutenção Direta.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[14px] top-0 w-6 h-6 rounded-full bg-ouro border-4 border-white dark:border-gray-900"></span>
+                    <div class="glass p-5 md:p-6">
+                        <h5 class="text-lg md:text-xl font-bold text-laranja dark:text-ouro mb-2">Fase C: Viabilidade e Aprovação (O Cofre)</h5>
+                        <p class="mb-4 opacity-90">Onde a burocracia é cortada.</p>
+                        
+                        <div class="space-y-3 mb-4">
+                            <p><strong>O Processo:</strong> Com a classificação de urgência definida, o pedido vai ao Financeiro. Que avalia a viabilidade e se o tempo de execução está de acordo com os objetivos da empresa, caso o tempo de execução não esteja adequando um novo prazo deve ser definido.</p>
+                        </div>
+
+                        <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg border border-ouro/20 mt-4">
+                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-users text-ouro"></i> Funções do Bando</h6>
+                            <ul class="space-y-3 text-sm md:text-base">
+                                <li>
+                                    <strong>Kelvin Mira (Gestão Financeira):</strong> Mapear o fluxo de aprovação. Definir com a diretoria qual o "teto de autonomia" para reparos urgentes e garantir que o Financeiro receba o alerta prioritário.
+                                </li>
+                                <li>
+                                    <strong>Ana Beatriz (Auditoria de Processo):</strong> Garantir que o fluxo não parou no Financeiro. Se um chamado de 24h está parado há 4h, ela desenha o processo de "cobrança automática".
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[14px] top-0 w-6 h-6 rounded-full bg-ouro border-4 border-white dark:border-gray-900"></span>
+                    <div class="glass p-5 md:p-6">
+                        <h5 class="text-lg md:text-xl font-bold text-laranja dark:text-ouro mb-2">Fase D: Execução e Feedback (A Mão na Massa)</h5>
+                        <p class="mb-4 opacity-90">A resolução do problema e o encerramento do ciclo.</p>
+                        
+                        <div class="space-y-3 mb-4">
+                            <p><strong>O Processo:</strong> A manutenção executa. O prestador envia a "Evidência de Solução" (Foto do depois). O sistema notifica o solicitante.</p>
+                        </div>
+
+                        <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg border border-ouro/20 mt-4">
+                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-users text-ouro"></i> Funções do Bando</h6>
+                            <ul class="space-y-3 text-sm md:text-base">
+                                <li>
+                                    <strong>Kelvin Mira (Logística & Qualidade):</strong> Responsável por monitorar a qualidade da entrega. O reparo foi bem feito? A sujeira foi limpa? Ela define o padrão de "aceite" do serviço.
+                                </li>
+                                <li>
+                                    <strong>Anna Beatriz Pereira (Integração & Notificação):</strong> Responsável pelo fechamento do loop. Garante que o e-mail/mensagem de "Chamado Concluído" chegue ao solicitante original, gerando a sensação de dever cumprido.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[14px] top-0 w-6 h-6 rounded-full bg-ouro border-4 border-white dark:border-gray-900"></span>
+                    <div class="glass p-5 md:p-6 border-2 border-ouro bg-ouro/10">
+                        <h5 class="text-lg md:text-xl font-bold text-laranja dark:text-ouro mb-2">Gestão Geral (O Capitão)</h5>
+                        <p class="mb-3 font-bold text-lg">Hércules Santos</p>
+                        <ul class="space-y-2">
+                            <li><strong>Dashboard & KPIs:</strong> Consolidar os dados. Criar a visão gerencial (quantos chamados por mês? Qual o tempo médio de resposta? Qual setor quebra mais?).</li>
+                            <li><strong>Resolução de Conflitos:</strong> Atuar quando um chamado "travar" entre setores.</li>
+                            <li><strong>Python/Automação:</strong> Se houver necessidade de scripts (como os que você já desenvolve) para gerar relatórios automáticos ou integrar planilhas, essa é sua responsabilidade técnica.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass p-5 md:p-8 mt-12 border-t-4 border-green-500">
+                <h4 class="text-xl md:text-2xl font-bold font-cangaco mb-6 text-center text-green-600 dark:text-green-400">Resultados Finais Esperados</h4>
+                <p class="text-center mb-6 opacity-80">Ao implementar o projeto desta forma, a "Equipe 3" entregará:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3">
+                        <i class="fas fa-chart-line text-green-500 text-2xl"></i>
+                        <span>Redução de 40-60% no tempo de resposta para manutenções críticas (SST).</span>
+                    </div>
+                    <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3">
+                        <i class="fas fa-search-location text-green-500 text-2xl"></i>
+                        <span>Rastreabilidade Total: Fim do "eu avisei mas ninguém fez". Tudo tem data, hora e responsável.</span>
+                    </div>
+                    <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3">
+                        <i class="fas fa-map text-green-500 text-2xl"></i>
+                        <span>Mapa de Calor de Manutenção: O Dashboard revelará equipamentos ou áreas viciadas em dar defeito, permitindo a troca preventiva antes da quebra.</span>
+                    </div>
+                    <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3">
+                        <i class="fas fa-smile text-green-500 text-2xl"></i>
+                        <span>Aumento da Satisfação Interna (NPS): O colaborador sente que a empresa "funciona" e que seu conforto importa.</span>
+                    </div>
+                    <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3 md:col-span-2">
+                        <i class="fas fa-piggy-bank text-green-500 text-2xl"></i>
+                        <span>Eficiência Financeira: Compra de peças e serviços de forma planejada, evitando taxas de urgência desnecessárias.</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
 
         <section id="bando" class="scroll-mt-32">
             <h3 class="text-2xl md:text-3xl font-cangaco text-center mb-8 md:mb-12 uppercase flex items-center justify-center gap-3 text-couro dark:text-white">
@@ -351,7 +441,7 @@
             if (isDark) {
                 bgContainer.classList.remove('scenario-day');
                 bgContainer.classList.add('scenario-sunset');
-                icon.className = 'fas fa-moon';
+                icon.className = 'fas fa-moon text-white';
             } else {
                 bgContainer.classList.remove('scenario-sunset');
                 bgContainer.classList.add('scenario-day');
