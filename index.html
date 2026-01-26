@@ -66,10 +66,31 @@
         /* ESTRELAS */
         .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 3s infinite ease-in-out alternate; }
         
-        /* VIDRO */
-        .glass { backdrop-filter: blur(12px); border-radius: 12px; transition: all 0.3s ease; }
-        .dark .glass { background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #f3f4f6; }
-        html:not(.dark) .glass { background: rgba(255, 255, 255, 0.85); border: 1px solid #d7ccc8; color: #3e2723; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        /* VIDRO - CORREÇÃO DEFINITIVA DE RENDERIZAÇÃO */
+        .glass { 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px); 
+            border-radius: 12px; 
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+            /* FORÇA A GPU A RENDERIZAR O ELEMENTO (Evita sumir conteúdo) */
+            transform: translateZ(0); 
+            will-change: transform, opacity;
+        }
+
+        /* CONFIGURAÇÃO EXPLÍCITA MODO ESCURO */
+        .dark .glass { 
+            background-color: rgba(17, 24, 39, 0.85); /* Cinza escuro quase sólido */
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            color: #f3f4f6 !important; /* Texto BRANCO forçado */
+        }
+
+        /* CONFIGURAÇÃO EXPLÍCITA MODO CLARO */
+        html:not(.dark) .glass { 
+            background-color: rgba(255, 255, 255, 0.92); /* Branco quase sólido */
+            border: 1px solid #d7ccc8; 
+            color: #3e2723 !important; /* Texto MARROM forçado */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+        }
 
         /* FOTOS */
         .member-img {
@@ -90,7 +111,7 @@
         .font-cangaco { font-family: 'Rye', serif; }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased text-couro dark:text-gray-100">
 
     <div id="bg-container" class="bg-layer scenario-day">
         <div class="celestial-body animate-float"></div>
@@ -110,8 +131,8 @@
                          onerror="this.src='logo.jpeg'; this.onerror=function(){this.src='logo.png'}">
                 </div>
                 <div>
-                    <h1 class="font-cangaco text-lg md:text-xl leading-none uppercase text-couro dark:text-white">Cangaço <span class="text-laranja dark:text-ouro">Corporativo</span></h1>
-                    <p class="text-[8px] md:text-[10px] font-bold tracking-[0.2em] md:tracking-[0.3em] uppercase opacity-70 text-couro dark:text-gray-300">Equipe 3 | Rende+</p>
+                    <h1 class="font-cangaco text-lg md:text-xl leading-none uppercase">Cangaço <span class="text-laranja dark:text-ouro">Corporativo</span></h1>
+                    <p class="text-[8px] md:text-[10px] font-bold tracking-[0.2em] md:tracking-[0.3em] uppercase opacity-70">Equipe 3 | Rende+</p>
                 </div>
             </div>
             <div class="flex items-center gap-3">
@@ -132,7 +153,7 @@
                 </div>
             </div>
             
-            <h2 class="text-3xl md:text-6xl font-cangaco mb-4 md:mb-6 leading-tight text-couro dark:text-white drop-shadow-lg px-2">
+            <h2 class="text-3xl md:text-6xl font-cangaco mb-4 md:mb-6 leading-tight drop-shadow-lg px-2 text-couro dark:text-white">
                 Cangaço <span class="text-laranja dark:text-ouro block md:inline">Corporativo</span>
             </h2>
         </section>
@@ -147,14 +168,14 @@
 
         <section id="grito" class="mb-16 md:mb-24 scroll-mt-32">
             <div class="max-w-4xl mx-auto glass p-6 md:p-10 border-l-8 border-ouro text-center transform transition hover:scale-105">
-                <i class="fas fa-quote-left block text-left text-ouro opacity-50 text-2xl md:text-3xl mb-4"></i>
+                <i class="fas fa-quote-left block text-left opacity-50 text-2xl md:text-3xl mb-4 text-ouro"></i>
                 <p class="text-xl md:text-3xl font-bold italic font-serif leading-relaxed">
                     "Processo ajustado, bolso recheado,<br>
                     O Cangaço chegou, tá tudo dominado!<br>
                     No Rende+ a gente faz por merecer,<br>
                     Cangaço Corporativo veio pra vencer!"
                 </p>
-                <i class="fas fa-quote-right block text-right text-ouro opacity-50 text-2xl md:text-3xl mt-4"></i>
+                <i class="fas fa-quote-right block text-right opacity-50 text-2xl md:text-3xl mt-4 text-ouro"></i>
             </div>
         </section>
 
@@ -221,7 +242,7 @@
                         </div>
 
                         <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg border border-ouro/20 mt-4">
-                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-users text-ouro"></i> Funções do Bando</h6>
+                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2 text-ouro"><i class="fas fa-users"></i> Funções do Bando</h6>
                             <ul class="space-y-3 text-sm md:text-base">
                                 <li>
                                     <strong>Kelvin Mira / Hércules Santos (Tech Lead):</strong> Responsável pela implementação técnica do formulário e garantia de que ele funciona em Mobile/Desktop. Criação da automação que envia os dados para a planilha mestre.
@@ -244,20 +265,14 @@
                             <p><strong>O Processo:</strong> A Recepção recebe o dado bruto. O sistema (ou processo manual nesta fase) notifica o setor de SST/Manutenção para classificar a urgência.</p>
                             <p><strong>A Lógica de Urgência:</strong></p>
                             <ul class="list-disc pl-5 space-y-1">
-                                <li>
-                                    <strong class="text-red-600 dark:text-red-400">Alta (24h):</strong> Risco à integridade física ou parada de operação.
-                                </li>
-                                <li>
-                                    <strong class="text-orange-500">Média (72h):</strong> Desconforto operante (ex: ar condicionado fraco, mas funcionando).
-                                </li>
-                                <li>
-                                    <strong class="text-green-600 dark:text-green-400">Baixa (120h):</strong> Estética ou melhoria não urgente.
-                                </li>
+                                <li><strong class="text-red-600 dark:text-red-400">Alta (24h):</strong> Risco à integridade física ou parada de operação.</li>
+                                <li><strong class="text-orange-500">Média (72h):</strong> Desconforto operante (ex: ar condicionado fraco, mas funcionando).</li>
+                                <li><strong class="text-green-600 dark:text-green-400">Baixa (120h):</strong> Estética ou melhoria não urgente.</li>
                             </ul>
                         </div>
 
                         <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg border border-ouro/20 mt-4">
-                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-users text-ouro"></i> Funções do Bando</h6>
+                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2 text-ouro"><i class="fas fa-users"></i> Funções do Bando</h6>
                             <ul class="space-y-3 text-sm md:text-base">
                                 <li>
                                     <strong>Vinicius Oliveira (Processos & SST):</strong> Definir a "Matriz de Risco". Ele cria o documento que diz o que é Alta/Média/Baixa, para que não haja subjetividade. Atua como consultor técnico para a Recepção.
@@ -281,7 +296,7 @@
                         </div>
 
                         <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg border border-ouro/20 mt-4">
-                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-users text-ouro"></i> Funções do Bando</h6>
+                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2 text-ouro"><i class="fas fa-users"></i> Funções do Bando</h6>
                             <ul class="space-y-3 text-sm md:text-base">
                                 <li>
                                     <strong>Kelvin Mira (Gestão Financeira):</strong> Mapear o fluxo de aprovação. Definir com a diretoria qual o "teto de autonomia" para reparos urgentes e garantir que o Financeiro receba o alerta prioritário.
@@ -305,7 +320,7 @@
                         </div>
 
                         <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg border border-ouro/20 mt-4">
-                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-users text-ouro"></i> Funções do Bando</h6>
+                            <h6 class="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2 text-ouro"><i class="fas fa-users"></i> Funções do Bando</h6>
                             <ul class="space-y-3 text-sm md:text-base">
                                 <li>
                                     <strong>Kelvin Mira (Logística & Qualidade):</strong> Responsável por monitorar a qualidade da entrega. O reparo foi bem feito? A sujeira foi limpa? Ela define o padrão de "aceite" do serviço.
@@ -337,23 +352,23 @@
                 <p class="text-center mb-6 opacity-80">Ao implementar o projeto desta forma, a "Equipe 3" entregará:</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                        <i class="fas fa-chart-line text-green-500 text-2xl"></i>
+                        <i class="fas fa-chart-line text-green-500 text-2xl shrink-0"></i>
                         <span>Redução de 40-60% no tempo de resposta para manutenções críticas (SST).</span>
                     </div>
                     <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                        <i class="fas fa-search-location text-green-500 text-2xl"></i>
+                        <i class="fas fa-search-location text-green-500 text-2xl shrink-0"></i>
                         <span>Rastreabilidade Total: Fim do "eu avisei mas ninguém fez". Tudo tem data, hora e responsável.</span>
                     </div>
                     <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                        <i class="fas fa-map text-green-500 text-2xl"></i>
+                        <i class="fas fa-map text-green-500 text-2xl shrink-0"></i>
                         <span>Mapa de Calor de Manutenção: O Dashboard revelará equipamentos ou áreas viciadas em dar defeito, permitindo a troca preventiva antes da quebra.</span>
                     </div>
                     <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                        <i class="fas fa-smile text-green-500 text-2xl"></i>
+                        <i class="fas fa-smile text-green-500 text-2xl shrink-0"></i>
                         <span>Aumento da Satisfação Interna (NPS): O colaborador sente que a empresa "funciona" e que seu conforto importa.</span>
                     </div>
                     <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex items-center gap-3 md:col-span-2">
-                        <i class="fas fa-piggy-bank text-green-500 text-2xl"></i>
+                        <i class="fas fa-piggy-bank text-green-500 text-2xl shrink-0"></i>
                         <span>Eficiência Financeira: Compra de peças e serviços de forma planejada, evitando taxas de urgência desnecessárias.</span>
                     </div>
                 </div>
